@@ -54,6 +54,8 @@ Reorder with `tk mv`, `tk up`, `tk down`, `tk top`, `tk bottom`; the next `tk re
 
 ## Roadmap
 
+Run `tk ls --watch` in a terminal for a full-screen outline that refreshes every five seconds. Use ↑/↓ or Page Up/Page Down to scroll and q or Ctrl+C to return to your shell. Combine it with `--all`, `--archived`, or a ticket ID. Watch mode colors types and status markers, dims closed rows, and shows easy, normal and hard effort in green, yellow and red. Set `NO_COLOR=1` to disable colors.
+
 `tk ls --all` displays an auto-numbered hierarchical list — effectively the roadmap the agent reads to know where it is, where it's going, and how to get there. Markers: `[ ]` open, `[~]` in progress, `[x]` closed, `[a]` archived (with `--archived`); `[type/effort]` are the ticket's type and expected effort (`easy`, `normal` or `hard`).
 
 For example:
@@ -121,7 +123,7 @@ Exit codes: `0` a ticket was printed (`<id> <position> [<type>/<effort>] <title>
 | Command | Behaviour |
 |---|---|
 | `tk new <title> [--type T] [-e\|--effort E] [--under P] [--at N \| --before X \| --after X] [-b body \| -b - \| -F file]` | Create a ticket, print its id. `--type` is `task` (default), `bug`, `feature` or `chore`; `--effort` is `easy`, `normal` (default) or `hard`. Default: last child of `P`, or last root. |
-| `tk ls [--all] [--archived] [id]` | Outline with positions (e.g. `2.1.3`) and each ticket's `[type/effort]`. Closed subtrees hidden unless `--all`; archived tickets hidden unless `--archived` (implies `--all`). |
+| `tk ls [--watch] [--all] [--archived] [id]` | Outline with positions (e.g. `2.1.3`) and each ticket's `[type/effort]`. Closed subtrees hidden unless `--all`; archived tickets hidden unless `--archived` (implies `--all`). |
 | `tk show [-p] [id]` | Title, body, status, type, effort, blockers, children, position. Without an id, shows the ticket `tk ready` picks (same exit codes 1/2 when there is none). `--pretty`/`-p` renders it as formatted markdown. |
 | `tk type <id> <task\|bug\|feature\|chore>` | Set the ticket's type. |
 | `tk effort <id> <easy\|normal\|hard>` | Set the ticket's expected effort. |

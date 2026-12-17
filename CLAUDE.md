@@ -18,7 +18,7 @@ go run main.go [command]   # run without building
 ### Common operations
 ```bash
 ./tk new "Title" [--type T] [-e E] [--under P] [--at N]   # Create a ticket (prints id)
-./tk ls [--all] [--archived] [id]       # Outline of the tree with positions
+./tk ls [--watch] [--all] [--archived] [id]       # Outline of the tree with positions
 ./tk show [-p] [partial-id]             # Show ticket details (default: the ready ticket; -p renders with glamour)
 ./tk ready [-p] [epic]                  # Highest ready leaf (exit 0/1/2, 3 on error; -p renders it like show -p)
 ./tk type <id> <task|bug|feature|chore>  # set type

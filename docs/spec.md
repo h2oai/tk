@@ -88,7 +88,7 @@ Output on success is `<id> <position> [<type>/<effort>] <title>`, e.g. `fanir7 1
 | Command | Behaviour |
 |---|---|
 | `tk new "Title" [--type T] [-e\|--effort E] [--under P] [--at N] [-b body \| -b - \| -F file]` | Create a ticket; `--type` is `task` (default), `bug`, `feature` or `chore`; `--effort` is `easy`, `normal` (default) or `hard`. Default: append as last child of `P`, or last root. |
-| `tk ls [--all] [--archived] [<id>]` | Render the tree as an outline with positions (e.g. `2.1.3`). Each line shows `[type/effort]` before the title. Closed subtrees hidden unless `--all`; archived tickets hidden unless `--archived` (which implies `--all`), shown with marker `[a]` and `-` for the position. `ls <id>` on an archived id prints nothing without `--archived` and says so on stderr. Positions are display only. Walks from `ROOT.md`, so unreachable tickets (orphans) are not shown; when any exist, a one-line warning goes to stderr pointing at `tk fsck`. |
+| `tk ls [--watch] [--all] [--archived] [<id>]` | With `--watch`, require an interactive terminal and refresh immediately and every five seconds under a separate shared lock per read. Show a scrollable full-screen outline with truncated lines, colored type, effort and status (respect `NO_COLOR`), and the last successful refresh time. Initial errors exit. Later errors retain the previous view and retry. q or Ctrl+C restores the screen. Render the tree as an outline with positions (e.g. `2.1.3`). Each line shows `[type/effort]` before the title. Closed subtrees hidden unless `--all`; archived tickets hidden unless `--archived` (which implies `--all`), shown with marker `[a]` and `-` for the position. `ls <id>` on an archived id prints nothing without `--archived` and says so on stderr. Positions are display only. Walks from `ROOT.md`, so unreachable tickets (orphans) are not shown; when any exist, a one-line warning goes to stderr pointing at `tk fsck`. |
 | `tk show [-p] [<id>]` | Title, body, status, type, effort, `archived: true` when archived, blockers, children, position (`-` when archived). Without an id, shows the ticket `tk ready` would print; when there is none it behaves like `ready`: exit `1` (nothing left to do) or exit `2` with `blocked: ...` on stdout. `--pretty`/`-p` renders the same document as the TUI detail view with glamour instead: styled for the terminal's dark or light background, or glamour's uncoloured layout when stdout is not a terminal. |
 | `tk type <id> <type>` | Set the type (case-insensitive, stored lowercase). Works on any status; setting the current type is a silent no-op; no status or ancestor effects. |
 | `tk effort <id> <easy\|normal\|hard>` | Set the effort, with the same rules as `tk type`. |
@@ -114,7 +114,7 @@ Free-form text input contract: inline, stdin with `-`, or file with `-F`.
 ## Non-goals
 
 - Claims or assignees for multiple workers: single worker assumed (concurrent writes are serialized by the lock, but `ready` does not reserve a ticket). Use `tk ready <epic>` to scope parallel streams by hand.
-- Priority, assignee, links, jq `query`, live `--watch` tree, `prune`, `clean`.
+- Priority, assignee, links, jq `query`, `prune`, `clean`.
 - Positional addressing and a single outline file.
 
 ## Archival
